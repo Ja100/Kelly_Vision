@@ -1,9 +1,7 @@
-import React from "react";
-
 export default function FrameCard({ frame }) {
   return (
     <article className="group">
-      <div className="aspect-[4/3] w-full bg-[#EFECE6] overflow-hidden">
+      <div className="aspect-4/3 w-full bg-[#EFECE6] overflow-hidden">
         <img
           src={frame.image}
           alt={frame.name}

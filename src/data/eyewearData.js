@@ -1,15 +1,15 @@
-import frame20148KPM06 from "../assets/20148K PM06"
-import frame20149KDD07 from "../assets/20149K DD07"
-import frame20149KRM09 from "../assets/20149K RM09"
-import frame20149KPB08 from "../assets/20149K PB08"
-import frame20150KNB10 from "../assets/20150K NB10"
-import frame20150KVM11 from "../assets/20150K VM11"
-import frame20161KPP07 from "../assets/20161K PP07"
-import frame20141KPP08 from "../assets/20141K PP08"
-import frame30304LGR18 from "../assets/30304L GR18"
-import frame30304LSP01 from "../assets/30304L SP01"
-import frame30160LDD03 from "../assets/30160L DD03"
-import frame30347LNR09 from "../assets/30347L NR09"
+import frame20148KPM06 from "../assets/frames/20148K PM06.png"
+import frame20149KDD07 from "../assets/frames/20149K DD07.png"
+import frame20149KRM09 from "../assets/frames/20149K RM09.png"
+import frame20149KPB08 from "../assets/frames/20149K PB08.png"
+import frame20150KNB10 from "../assets/frames/20150K NB10.png"
+import frame20150KVM11 from "../assets/frames/20150K VM11.png"
+import frame20161KPP07 from "../assets/frames/20161K PP07.png"
+import frame20141KPP08 from "../assets/frames/20141K PP08.png"
+import frame30304LGR18 from "../assets/frames/30304L GR18.png"
+import frame30304LSP01 from "../assets/frames/30304L SP01.png"
+import frame30160LDD03 from "../assets/frames/30160L DD03.png"
+import frame30347LNR09 from "../assets/frames/30347L NR09.png"
 
 export const HERO_SLIDES = [
   {
@@ -73,7 +73,7 @@ export const FRAME_ITEMS = [
     colorCode: "PB08",
     size: "52.19",
     // purpose: "female",
-    image: frame20141KPP08,
+    image: frame20149KPB08,
   },
   {
     id: "20149k-rm09",

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function HeroBanner({ slides, intervalMs = 4500 }) {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -21,14 +21,14 @@ export default function HeroBanner({ slides, intervalMs = 4500 }) {
       id="home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full h-[72vh] min-h-[460px] max-h-[760px] overflow-hidden bg-stone-900"
+      className="relative w-full h-[72vh] min-h-115 max-h-190 overflow-hidden bg-stone-900"
     >
       <img
         src={currentSlide.image}
         alt={currentSlide.title}
         className="w-full h-full object-cover object-center transition-all duration-700"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
 
       <div className="relative z-10 max-w-7xl mx-auto h-full px-6 pb-14 flex flex-col justify-end text-white">
         <p className="text-xs uppercase tracking-[0.25em] text-stone-200 mb-3">
