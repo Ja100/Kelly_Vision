@@ -10,6 +10,7 @@ import frame30304LGR18 from "../assets/frames/30304L GR18.png"
 import frame30304LSP01 from "../assets/frames/30304L SP01.png"
 import frame30160LDD03 from "../assets/frames/30160L DD03.png"
 import frame30347LNR09 from "../assets/frames/30347L NR09.png"
+import frame20148KPB04 from "../assets/frames/variants/20148K PB04.webp"
 
 export const HERO_SLIDES = [
   {
@@ -49,22 +50,47 @@ export const HERO_SLIDES = [
   },
 ];
 
-// Replace `/frames/...` paths with images exported from Catalogue Maria Morel.pdf
+
 export const FRAME_ITEMS = [
   {
     id: "20148k-pm06",
     name: "20148K PM06",
     colorCode: "PM06",
     size: "47.22",
-    // purpose: "urban",
+    purpose: "urban",
     image: frame20148KPM06,
+    variants: [
+      {
+        id: "20148k-pm06",
+        name: "Plum Matte",
+        colorCode: "PM06",
+        hex: "#6E5A5F",
+        image: frame20148KPM06,
+      },
+      {
+        id: "20148k-pb04",
+        name: "Rose Gold",
+        colorCode: "PB04",
+        hex: "#B7847E",
+        image: frame20148KPB04
+      },
+      
+      {
+        id: "20148k-rr05",
+        name: "Crimson Red",
+        colorCode: "RR05",
+        lensFeatures: ["UV400", "Anti-Glare"],
+        hex: "#9E2A2B",
+        image: "https://selecteyewear.com/cdn/shop/products/unnamed_811799a3-d906-49f2-acd1-a2c87a926ff9.jpg?v=1708561133&width=1000"
+      },
+    ],
   },
   {
     id: "20149k-dd07",
     name: "20149K DD07",
     colorCode: "DD07",
     size: "52.19",
-    // purpose: "casual",
+    purpose: "casual",
     image: frame20149KDD07,
   },
   {
@@ -72,7 +98,7 @@ export const FRAME_ITEMS = [
     name: "20149K PB08",
     colorCode: "PB08",
     size: "52.19",
-    // purpose: "female",
+    purpose: "female",
     image: frame20149KPB08,
   },
   {

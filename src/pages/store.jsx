@@ -46,7 +46,7 @@ export default function StorePage() {
               key={filter}
               type="button"
               onClick={() => handlePurposeChange(filter)}
-              className={`px-4 py-2 text-xs uppercase tracking-[0.18em] border transition ${
+              className={`px-4 py-2 text-xs cursor-pointer uppercase tracking-[0.18em] border transition ${
                 activePurpose === filter
                   ? "bg-[#1A1A1A] text-white border-[#1A1A1A]"
                   : "border-stone-300 hover:bg-stone-200/50"
