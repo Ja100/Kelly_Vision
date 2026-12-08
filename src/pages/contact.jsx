@@ -57,7 +57,7 @@ export default function ContactPage() {
           </div>
           <button
             type="submit"
-            className="px-7 py-3 text-xs uppercase tracking-[0.2em] bg-[#1A1A1A] text-white hover:bg-stone-800 transition-colors"
+            className="px-7 py-3 text-xs cursor-pointer uppercase tracking-[0.2em] bg-[#1A1A1A] text-white hover:bg-stone-800 transition-colors"
           >
             Send Message
           </button>
