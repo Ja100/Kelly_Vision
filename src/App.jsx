@@ -1,5 +1,5 @@
 import {  Navigate, Route, Routes } from "react-router-dom";
-import MainLayout from "./layouts/MainLayout";
+import MainLayout from "./Layouts/MainLayout";
 import HomePage from "./pages/HomePage";
 import StorePage from "./pages/store";
 import AboutPage from "./pages/about";
