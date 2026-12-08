@@ -82,11 +82,7 @@ export default function HeroBanner({ slides = HERO_SLIDES }) {
         className="absolute inset-0 z-10 bg-linear-to-r from-black/75 via-black/35 to-transparent"
       />
 
-      {/* Subtle architectural frame border */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-4 sm:inset-7 z-10 border border-white/15"
-      />
+      
 
       {/* Hero Content & Controls */}
       <div className="relative z-20 max-w-7xl mx-auto h-full px-8 sm:px-12 flex flex-col justify-end pb-14 sm:pb-16">
