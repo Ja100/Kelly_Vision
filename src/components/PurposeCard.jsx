@@ -20,7 +20,7 @@ export default function PurposeCard({ card, onExplore }) {
         <button
           type="button"
           onClick={() => onExplore?.(card.id)}
-          className="px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] bg-white text-[#1A1A1A] hover:bg-stone-200 transition-colors"
+          className="px-6 py-2.5 text-xs font-semibold cursor-pointer uppercase tracking-[0.2em] bg-white text-[#1A1A1A] hover:bg-stone-200 transition-colors"
         >
           EXPLORE
         </button>

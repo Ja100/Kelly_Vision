@@ -1,79 +1,75 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
-export default function Navbar({ brandName = "OPTICA", scrollThreshold = 40 }) {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const { pathname } = useLocation();
+const NAV_LINKS = [
+  { label: "Frames", href: "store" },
+  { label: "About", href: "about" },
+  { label: "Contact", href: "contact" },
+];
 
-  const isHome = pathname === "/";
-  const showColoredBar = !isHome || isScrolled;
+export default function Navbar({ brandName = "KELLY VISION", links = NAV_LINKS }) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > scrollThreshold);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [scrollThreshold]);
-
-  const navLinkClass = ({ isActive }) =>
-    `relative py-1 font-semibold transition-colors duration-300 ${
-      isActive
-        ? showColoredBar
-          ? "text-[#C8A96E]"
-          : "text-[#8B5E2B]"
-        : showColoredBar
-          ? "text-[#F5F2EB] hover:text-[#C8A96E]"
-          : "text-[#141210] hover:text-[#8B5E2B]"
-    }`;
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-30 transition-all duration-300 ${
-        showColoredBar
-          ? "bg-[#141210]/95 backdrop-blur-md border-b border-[#C8A96E]/30 shadow-md"
-          : "bg-linear-to-b from-white/80 via-white/40 to-transparent border-b border-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link
-          to="/"
-          className={`text-lg font-bold tracking-[0.22em] transition-colors duration-300 ${
-            showColoredBar ? "text-[#F5F2EB]" : "text-[#141210]"
-          }`}
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-xs border-b border-stone-200/80">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        {/* Brand Logo */}
+        <a
+          href="/"
+          onClick={closeMenu}
+          className="text-xs sm:text-sm font-medium uppercase tracking-[0.24em] text-stone-900 shrink-0"
         >
           {brandName}
-        </Link>
+        </a>
 
+        {/* Desktop Nav Links */}
         <nav
-          aria-label="Primary Navigation"
-          className="flex items-center gap-8 text-sm tracking-wide"
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-8"
         >
-          {[
-            { to: "/", label: "Home", end: true },
-            { to: "/store", label: "Store" },
-            { to: "/about", label: "About" },
-            { to: "/contact", label: "Contact" },
-          ].map(({ to, label, end }) => (
-            <NavLink key={to} to={to} end={end} className={navLinkClass}>
-              {({ isActive }) => (
-                <>
-                  {label}
-                  {isActive && (
-                    <span
-                      className={`block h-0.5 w-full mt-0.5 rounded-full ${
-                        showColoredBar ? "bg-[#C8A96E]" : "bg-[#8B5E2B]"
-                      }`}
-                    />
-                  )}
-                </>
-              )}
-            </NavLink>
+          {links.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-xs uppercase tracking-[0.2em] text-stone-600 hover:text-stone-950 transition-colors"
+            >
+              {item.label}
+            </a>
           ))}
         </nav>
+
+        {/* Mobile Hamburger Button */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className="md:hidden p-2 -mr-2 text-stone-800 hover:text-stone-950 transition-colors cursor-pointer"
+        >
+          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
+
+      {/* Mobile Dropdown / Drawer Links */}
+      {menuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-stone-200/80 bg-[#FAF8F5] px-5 py-5 space-y-3"
+        >
+          {links.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={closeMenu}
+              className="block py-2 text-xs uppercase tracking-[0.22em] text-stone-800 hover:text-stone-950 border-b border-stone-200/60 last:border-b-0 transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
